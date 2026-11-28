@@ -1,4 +1,4 @@
-from flask import Flask, abort, render_template, request, session
+from flask import Flask, abort, render_template, request, session, jsonify
 from API import solar_api as solar , events_api as event_api , images_api as img, object_api as objects, wiki 
 from objects_list import create_list
 import os
@@ -73,6 +73,24 @@ def info():
 def events():
     event = event_api()
     return render_template("events.html", event= event)
+
+@app.route("/map")
+def map():
+    target = request.args.get("target", "Andromeda").strip() or "Andromeda"
+    return render_template("sky_map.html", target=target)
+
+@app.route("/sky_map")
+def sky_map():
+    target = request.args.get("target", "Andromeda").strip() or "Andromeda"
+    space_data = objects(target, include_category=True)
+    return jsonify({
+        "name": space_data.get("name"),
+        "category": space_data.get("category"),
+        "ra": space_data.get("Right Ascension"),
+        "dec": space_data.get("Declaration"),
+        "distance": space_data.get("Distance"),
+        "constellation": space_data.get("constellation")
+    })
 
 
     

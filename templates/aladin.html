@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sky Map{% endblock  %}
+
+{% block content %}
+<main>
+    <div class="sky_map">
+        <h1>Explore the Night Sky</h1>
+
+    <div id="aladin-lite-div"
+         style="width: 100%; height: 600px;">
+    </div>
+
+    <!-- Aladin Lite JavaScript library -->
+    <script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js">
+    </script>
+
+    <!-- Your JavaScript -->
+    <script src="{{ url_for('static', filename='js/sky_map.js') }}"></script>
+    </div>
+    
+</main>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sky Map{% endblock  %}
+
+{% block content %}
+<main>
+    <div class="sky_map">
+        <div class="search_map">
+            <h1>Explore the Night Sky</h1>
+            <form action="{{ url_for('map') }}" method="get">
+                <label for="target"></label>
+                <input class="target-input" type="text" name="target" id="target" value="{{ target }}" required>
+                <input type="submit" value="Search">
+            </form>
+        </div>
+
+        <div class="map_obj">
+            
+<div class="object-info">
+
+    <h2 id="object-name">Search for a celestial object</h2>
+
+    <p id="object-category"></p>
+
+    <p id="object-ra"></p>
+
+    <p id="object-dec"></p>
+
+    <p id="object-distance"></p>
+
+    <p id="object-constellation"></p>
+
+</div>
+
+        </div>
+
+        <div id="aladin-lite-div">
+            <script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js"></script>
+            <script src="{{ url_for('static', filename='js/sky_map.js') }}"></script>
+        </div>
+    </div>
+    
+</main>
+{% endblock %}

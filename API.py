@@ -65,7 +65,7 @@ def solar_api(planet):
 
     return planet_data
 
-def object_api(obj):
+def object_api(obj, include_category=False):
     url = "https://spacecatalog.org/api/v1/search"
 
     try:
@@ -98,6 +98,9 @@ def object_api(obj):
                 formatted_value = f"{value} {unit}".strip()
 
                 selected_values[label] = formatted_value
+
+        if include_category:
+            selected_values["category"] = category
 
         return selected_values
 
