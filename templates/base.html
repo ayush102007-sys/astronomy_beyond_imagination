@@ -17,8 +17,8 @@
 
         <nav>
             <a class="nav" href="/">Home</a>
-            <a class="nav" href="/login">Account</a>
             <a class="nav" href="/about">About</a>
+            <a class="nav" href="https://www.linkedin.com/in/ayush-2007-cse" target="_blank" rel="noopener noreferrer">Follow</a>
         </nav>
     </header>
     {% block content %}
@@ -48,8 +48,10 @@
                 </a>
                 </div>
                 <div class="b1">
-                    <h5>Astronomy Quiz</h5>
-                    <p><small>Test your knowledge</small></p>
+                    <a href="{{ url_for('map') }}">
+                        <h5>Explore Sky Map</h5>
+                        <p><small>Search your object in sky</small></p>
+                    </a>
                 </div>
                 <div class="b2">
                     <a href="{{ url_for('events') }}">
@@ -58,10 +60,8 @@
                     </a>
                 </div>
                 <div class="b2">
-                    <a href="{{ url_for('map') }}">
-                        <h5>Explore Sky Map</h5>
-                        <p><small>Search your object in sky</small></p>
-                    </a>
+                    <h5>About & Credits</h5>
+                    <p><small>Discover our data sources and acknowledgements</small></p>
                 </div>
     </div>
     </main>
@@ -69,7 +69,9 @@
     {% endblock %}
 
     <footer>
-        <center>Copyright &copy; All Rights Reserved</center>
+        <span>
+            <a href="{{ url_for('about', page= 'privacy') }}">Privacy Policy</a> | <a href="{{ url_for('about', page= 'credits') }}">Credits & Acknowledgements</a> | <a href="{{ url_for('about', page= 'disclaimer') }}">Disclaimer</a>
+        </span>
     </footer>
 </body>
 

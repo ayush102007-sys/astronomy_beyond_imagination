@@ -49,3 +49,14 @@
 
 </body>
 </html>
+
+{% comment %} <div class="search">
+            <form action=
+            "{{ url_for('gallery', cat_text= '') }}" method="post">
+
+                <label for="object"></label>
+                <input type="text" name="object" id="object" placeholder="Search for objects...">
+                <input type="submit" value="Search" id="submit">
+
+            </form>
+        </div> {% endcomment %}

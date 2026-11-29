@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}About Page{% endblock  %}
+
+{% block content %}
+<main>
+    <div class="about">
+    {% if page == "privacy" %}
+        <h1>Privacy Policy</h1>
+
+        <p><b>Last Updated: November 29, 2026</b></p>
+
+        <p>Welcome to <b>Astronomy Beyond Imagination</b>. Your privacy matters to us. This Privacy Policy explains how information may be collected, used, and handled when you visit and use this website.</p>
+
+        <h3>1. Information We Collect</h3>
+        <p>Astronomy Beyond Imagination is an educational astronomy website.</p>
+        <p>We do not require visitors to create an account or provide personal information to explore the website.</p>
+        <p>However, certain technical information may be processed automatically when you visit the website, including:</p>
+        <ul>
+            <li>IP address and basic browser information.</li>
+            <li>Device and operating system information.</li>
+            <li>Pages visited and technical request information.</li>
+        </ul>
+        <p>This information may be recorded by the website's hosting provider for security, maintenance, and operational purposes.</p>
+
+        <h3>2. Search Queries and Website Features</h3>
+        <p>Some website features allow visitors to search for astronomical objects or explore the sky.</p>
+        <p>When you use these features, the search terms or requested object names may be sent to our server to retrieve relevant astronomical information from external data services.</p>
+        <p>Please avoid entering personal or sensitive information into search fields.</p>
+
+        <h3>3. Third-Party Services</h3>
+        <p>This website uses external APIs and services to provide astronomical information, images, and interactive sky exploration.</p>
+        <p>These may include:</p>
+        <ul>
+            <li>NASA Image and Video Library.</li>
+            <li>SpaceCatalog API.</li>
+            <li>Solar System OpenData API.</li>
+            <li>Aladin Lite.</li>
+            <li>ESA Sky DSS2 Colour survey.</li>
+        </ul>
+        <p>When your browser or our server communicates with these services, information may be processed according to their respective privacy policies and terms.</p>
+        <p>We do not control the privacy practices of third-party services.</p>
+
+        <h3>4. Cookies and Sessions</h3>
+        <p>This website may use essential cookies or session-related technologies to support its functionality.</p>
+        <p>We do not use cookies for advertising or behavioural tracking as part of the intended website functionality.</p>
+        <p>Your browser may also receive cookies or similar technologies from third-party services, depending on how their content is loaded.</p>
+
+        <h3>5. Data Security</h3>
+        <p>We take reasonable steps to protect the website and its technical infrastructure. However, no internet-based service can guarantee complete security of information transmitted online.</p>
+
+        <h3>6. External Links</h3>
+        <p>Our website may contain links to external websites and services. We are not responsible for the content, privacy policies, or practices of those external websites.</p>
+        <p>Visitors are encouraged to review the privacy policies of third-party services they access.</p>
+
+        <h3>7. Children's Privacy</h3>
+        <p>This website is intended for general educational use. We do not knowingly request personal information from children.</p>
+
+        <h3>8. Changes to This Privacy Policy</h3>
+        <p>We may update this Privacy Policy when website features or data practices change. Any updates will be published on this page with a revised date.</p>
+
+        <h3>9. Contact</h3>
+        <p>For questions or concerns regarding this Privacy Policy, please contact the website developer through the contact information provided on the website.</p>
+
+        <hr>
+        <p><b>Astronomy Beyond Imagination</b><br>
+        An independent educational astronomy project.</p>
+    {% elif page == "credits" %}
+        <h1>Credits &amp; Acknowledgements</h1>
+
+        <p>Astronomy Beyond Imagination would not be possible without the valuable work of space agencies, astronomical databases, open-source projects, and developers who make scientific information accessible to everyone.</p>
+
+        <p>We sincerely acknowledge the following resources and services used in this project.</p>
+
+        <h3>1. NASA Image and Video Library</h3>
+        <p>We acknowledge <b>NASA</b> for providing access to its Image and Video Library, which helps us explore and display astronomical images of planets, galaxies, nebulae, stars, and other celestial objects.</p>
+        <p>Website: <a href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer">https://images.nasa.gov/</a></p>
+        <p>Individual images may have separate creator, mission, or institution credits. Please refer to the original image information for specific attribution.</p>
+
+        <h3>2. SpaceCatalog</h3>
+        <p>We acknowledge <b>SpaceCatalog</b> for providing astronomical object information through its API, helping us explore celestial objects beyond our Solar System.</p>
+        <p>Website: <a href="https://spacecatalog.org/" target="_blank" rel="noopener noreferrer">https://spacecatalog.org/</a></p>
+
+        <h3>3. Solar System OpenData</h3>
+        <p>We acknowledge <b>Solar System OpenData</b> for providing structured scientific information about Solar System objects, including planets and other celestial bodies.</p>
+        <p>Website: <a href="https://api.le-systeme-solaire.net/" target="_blank" rel="noopener noreferrer">https://api.le-systeme-solaire.net/</a></p>
+
+        <h3>4. Aladin Lite - CDS</h3>
+        <p>We acknowledge <b>Aladin Lite</b>, developed by the Centre de Données astronomiques de Strasbourg (CDS), for making interactive sky exploration possible on our website.</p>
+        <p>Aladin Lite allows visitors to explore astronomical objects and their positions in the sky.</p>
+        <p>Website: <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank" rel="noopener noreferrer">https://aladin.cds.unistra.fr/AladinLite/</a></p>
+
+        <h3>5. ESA Sky - DSS2 Colour Survey</h3>
+        <p>We acknowledge <b>ESA Sky</b> for providing access to the DSS2 Colour sky survey used as the background imagery for our interactive sky map.</p>
+        <p>Website: <a href="https://sky.esa.int/" target="_blank" rel="noopener noreferrer">https://sky.esa.int/</a></p>
+
+        <h3>6. Technologies Used</h3>
+        <p>This project was developed using the following technologies:</p>
+        <ul>
+            <li>Python</li>
+            <li>Flask</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Jinja2</li>
+        </ul>
+        <p>We also acknowledge the developers and communities behind these technologies for their documentation, tools, and contributions to open-source software.</p>
+
+        <h3>7. Independent Project</h3>
+        <p>Astronomy Beyond Imagination is an independent educational project created for learning, exploration, and promoting interest in astronomy.</p>
+        <p>It is not officially affiliated with, sponsored by, or endorsed by NASA, ESA, CDS, or any other external organisation mentioned above.</p>
+        <p>All third-party images, data, software, and services remain the property of their respective owners and are subject to their applicable terms and licences.</p>
+
+        <hr>
+        <p><b>Thank you to all the organisations, researchers, developers, and contributors who make astronomy accessible to the world.</b></p>
+        <p><i>Explore the universe. Stay curious.</i></p>
+    {% else %}
+        <h1>Disclaimer</h1>
+        <p>Astronomy Beyond Imagination is an independent educational project developed for learning and exploration purposes.</p>
+        <ul>
+            <li>Astronomical information and images are obtained from external APIs, databases, and astronomical services.</li>
+            <li>We do not claim ownership of third-party images or scientific data. Their respective creators and providers retain their rights.</li>
+            <li>Although efforts are made to present accurate information, some data may be incomplete, outdated, or subject to change.</li>
+            <li>This website is not officially affiliated with, sponsored by, or endorsed by NASA, ESA, CDS, or any other external data provider.</li>
+            <li>Users should refer to the original data providers for authoritative scientific information.</li>
+        </ul>
+        <p><b>Explore, learn, and stay curious about the universe!</b></p>
+    {% endif %}
+    </div>
+</main>
+
+
+{% endblock %}

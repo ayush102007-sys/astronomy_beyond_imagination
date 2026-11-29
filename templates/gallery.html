@@ -8,17 +8,6 @@
         <div id="gallery">
             <center><h2>The Cosmic Gallery</h2></center>
         </div>
-        <div class="search">
-            <form action=
-            "{{ url_for('gallery', cat_text= '') }}" method="post">
-
-                <label for="object"></label>
-                <input type="text" name="object" id="object" placeholder="Search for objects...">
-                <input type="submit" value="Search" id="submit">
-
-            </form>
-        </div>
-
         <div class="category">
             <div class="cat1">
                 <a href="{{ url_for('gallery', cat_text= 'planet', idx=0) }}" class="cat">Planets</a>
@@ -37,10 +26,11 @@
 
         <div class="gallery-grid">
             {% for obj, image_url in lst %}
-           <div class="box{{ loop.index }}">
+           <div class="gallery-card">
                 <a href="{{ url_for('info', alt_text=obj, image_url=image_url) }}" class="image-box">
                     <img src="{{ image_url }}" alt="{{ obj }}">
                 </a>
+                <p class="gallery-object-name">{{ obj }}</p>
            </div>          
         {% endfor %}
         </div>

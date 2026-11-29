@@ -92,5 +92,10 @@ def sky_map():
         "constellation": space_data.get("constellation")
     })
 
+@app.route("/about")
+def about():
+    page = request.args.get("page")
+    
+    return render_template("page.html", page=page)
 
     

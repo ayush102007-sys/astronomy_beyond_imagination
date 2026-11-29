@@ -37,6 +37,84 @@ footer {
     background-color: rgb(4, 7, 30);
     color: white;
     padding: 15px;
+    text-align: center;
+    
+}
+footer span a{
+    text-decoration: solid;
+    color: #f0f3ff;
+}
+
+.about {
+    background-color: #111b33;
+    color: white;
+    width: 100%;
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 32px;
+    border: 1px solid #293b60;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.about h1 {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #536dfe;
+    font-size: 32px;
+    line-height: 1.25;
+}
+
+.about h3 {
+    margin: 26px 0 10px;
+    color: #a9c8ff;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.about p {
+    margin-bottom: 14px;
+}
+
+.about ul {
+    margin: 8px 0 18px;
+    padding-left: 26px;
+}
+
+.about li {
+    margin-bottom: 7px;
+    padding-left: 3px;
+}
+
+.about a {
+    color: #8edbff;
+    overflow-wrap: anywhere;
+}
+
+.about hr {
+    margin: 28px 0;
+    border: 0;
+    border-top: 1px solid #405277;
+}
+
+@media only screen and (max-width: 600px) {
+    .about {
+        margin: 18px auto;
+        padding: 22px 18px;
+        font-size: 15px;
+    }
+
+    .about h1 {
+        font-size: 27px;
+    }
+
+    .about h3 {
+        margin-top: 22px;
+        font-size: 18px;
+    }
 }
 
 #gallery {
@@ -70,7 +148,7 @@ footer {
     min-height: 100svh;
     width: 100%;
     box-sizing: border-box;
-    background-image: url('/static/images/gallery.jpg');
+    background-color: #080D1B;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -154,8 +232,47 @@ fieldset {
 .image-box img {
     display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 32px);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 12px 40px;
+    box-sizing: border-box;
+}
+
+@media only screen and (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    }
+}
+
+.gallery-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(180, 200, 255, 0.45);
+    border-radius: 14px;
+    background-color: #111b33;
+}
+
+.image-box {
+    display: block;
+}
+
+.gallery-object-name {
+    padding: 12px 14px;
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .obj_name {
@@ -229,8 +346,7 @@ fieldset {
     width: 100%;
     box-sizing: border-box;
     padding: clamp(20px, 4vw, 48px);
-    background-image: url('/static/images/events3.jpg');
-    background-color: rgb(4, 7, 30);
+    background-color: rgb(14, 16, 30);
     color: white;
     background-size: cover;
     background-repeat: no-repeat;
@@ -484,15 +600,13 @@ a.cat {
     border-radius: 20px;
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: 843px auto;
-}
-
 /* Phones */
 @media only screen and (max-width: 600px) {
     .obj_box fieldset {
         padding: 8px 10px 12px;
+    }
+    .obj_desc{
+        font-size: 15px;
     }
 
     .facts-table {
@@ -506,27 +620,6 @@ a.cat {
 
     .facts-table th {
         width: 46%;
-    }
-
-    .gallery-grid {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .gallery-grid .box1,
-    .gallery-grid .box2,
-    .gallery-grid .box3,
-    .gallery-grid .box4,
-    .gallery-grid .box5,
-    .gallery-grid .box6 {
-        border: 2px solid white;
-        width: 100%;
-        height: auto;
-        overflow: hidden;
-        margin: 50px;
-        aspect-ratio: 280 / 235;
-        box-sizing: border-box;
     }
 
     .info {
@@ -579,27 +672,6 @@ a.cat {
 
 /* Tablets */
 @media only screen and (min-width: 601px) and (max-width: 1024px) {
-    .gallery-grid {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .gallery-grid .box1,
-    .gallery-grid .box2,
-    .gallery-grid .box3,
-    .gallery-grid .box4,
-    .gallery-grid .box5,
-    .gallery-grid .box6 {
-        border: 2px solid white;
-        width: 100%;
-        height: auto;
-        overflow: hidden;
-        margin: 100px;
-        aspect-ratio: 280 / 235;
-        box-sizing: border-box;
-    }
-
     .info {
         display: flex;
         flex-wrap: wrap;
@@ -653,20 +725,6 @@ a.cat {
     color: white;
     text-decoration: solid;
     font-size: 1.2em;
-}
-
-.box1,
-.box2,
-.box3,
-.box4,
-.box5,
-.box6 {
-    border: 2px solid white;
-    width: 340px;
-    height: 350px;
-    overflow: hidden;
-    margin: 75px;
-    border-radius: 40px;
 }
 
 #aladin-lite-div {
