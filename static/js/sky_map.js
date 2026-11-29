@@ -3,7 +3,7 @@ const query = new URLSearchParams({ target });
 
 A.init.then(() => {
     const aladin = A.aladin("#aladin-lite-div", {
-        survey: "P/DSS2/color",
+        survey: "https://skies.esac.esa.int/DSSColor",
         fov: 30,
         target
     });
