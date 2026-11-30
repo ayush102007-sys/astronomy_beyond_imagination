@@ -48,12 +48,13 @@ def solar_api(planet):
             
         if mass_value is not None and mass_exponent is not None:
             mass = mass_value * (10 ** mass_exponent)
+            final_mass = f"{mass:.4e}".replace("e+", " × 10^")
 
         planet_data = f"{planet}_info"
         # Extract other properties
         planet_data = {
         "name": data.get("englishName"),
-        "mass_kg": mass,
+        "mass_kg": final_mass,
         "rotation_period_hours": data.get("sideralRotation"),
         "orbital_period_days": data.get("sideralOrbit"),
         "distance_from_sun_km": data.get("semimajorAxis"),

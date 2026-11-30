@@ -113,6 +113,55 @@
         <hr>
         <p><b>Thank you to all the organisations, researchers, developers, and contributors who make astronomy accessible to the world.</b></p>
         <p><i>Explore the universe. Stay curious.</i></p>
+
+    {% elif page == "about" %}
+    <h1>About Astronomy Beyond Imagination</h1>
+
+    <p><b>Astronomy Beyond Imagination</b> is an educational astronomy website designed to make exploring the universe easier, more interactive, and accessible to everyone.
+
+    From planets and stars to distant galaxies and nebulae, the website brings astronomical information, images, and sky exploration tools together in one place.
+
+    The goal of this project is to encourage curiosity about space and help users discover more about the fascinating universe around us.
+    </p>
+
+    {% elif page == "contact" %}
+
+    <h1>Contact Us</h1>
+
+    <h2>We'd Love to Hear From You!</h2>
+
+    <p>Have a question about astronomy, found something interesting on our website, or have a suggestion to improve your experience? We'd be happy to hear from you!</p>
+    <p><b>Astronomy Beyond Imagination</b> is an educational project built to make exploring the universe more interesting and accessible. Your feedback and suggestions help us make this platform better.</p>
+
+    <h3>How Can We Help You?</h3>
+
+    <p>You can contact us regarding:</p>
+    <ul>
+        <li><b>General Queries:</b> Questions about our website and its features.</li>
+        <li><b>Feedback &amp; Suggestions:</b> Share your ideas and recommendations.</li>
+        <li><b>Technical Issues:</b> Report problems with the Cosmic Gallery, Upcoming Events, or Interactive Sky Map.</li>
+        <li><b>Astronomy Discussions:</b> Share your curiosity and interest in space and the universe.</li>
+        <li><b>Collaboration:</b> Discuss educational projects and potential collaborations.</li>
+    </ul>
+
+    <h3>Get in Touch</h3>
+    <p>Have something to share? Send us a message.
+        <a href="{{ url_for('about', page= 'contact_form') }}">Contact Details</a>
+    </p>
+    <p>We appreciate your interest in Astronomy Beyond Imagination and look forward to hearing from you!</p>
+
+    <h3>Stay Curious. Keep Exploring.</h3>
+
+    <p><i>The universe is full of discoveries waiting to be explored.</i></p>
+
+    {% elif page== "contact_form" %}
+        <p>
+            <b>Email:</b> ayushdas.10.2007@gmail.com <br>
+            <b>Phone:</b> +91 80174-76730 <br>
+            <b>Location:</b> Shyamnagar, West Bengal, India, 743127<br>
+            <b>LinkedIn:</b> <a class="nav" href="https://www.linkedin.com/in/ayush-2007-cse" target="_blank" rel="noopener noreferrer">My LinkedIn</a>
+        </p>
+
     {% else %}
         <h1>Disclaimer</h1>
         <p>Astronomy Beyond Imagination is an independent educational project developed for learning and exploration purposes.</p>

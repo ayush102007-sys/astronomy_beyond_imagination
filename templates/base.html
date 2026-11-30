@@ -17,29 +17,22 @@
 
         <nav>
             <a class="nav" href="/">Home</a>
-            <a class="nav" href="/about">About</a>
-            <a class="nav" href="https://www.linkedin.com/in/ayush-2007-cse" target="_blank" rel="noopener noreferrer">Follow</a>
+            <a class="nav" href="{{ url_for('about', page= 'about') }}">About</a>
+            <a class="nav" href="https://github.com/ayush102007-sys" target="_blank" rel="noopener noreferrer">Follow</a>
         </nav>
     </header>
     {% block content %}
     <main>
         <div class="dashboard">
             <div class="b0">
-                <h3 style="font-size: 35px;">Explore the Wonders of Our Universe</h3>
+                <h3 style="font-size: 35px;
+                color: #FFFFFF;
+                margin: 11vh;">Explore the Wonders of Our Universe</h3>
             <small style="font-size: 15px;
-            font-weight: 800;">Journey through space with interactive lessons 
-                about planets, stars, galaxies and the mysteries of our cosmos. 
-                Perfect for curious minds of all ages.
+            font-weight: 800; 
+            color: #c9d9FF;">Explore planets, stars, galaxies and celestial events. Discover the wonders of our universe. 
             </small>
-            <form action="/login" method="post" style= "margin: 40px">
-                <input type="submit" value="Start Journey >"
-                style="background-color: #ff008f;
-                color: white;
-                border-radius: 30px;
-                width: 285px;
-                height: 50px;
-                text-align: center;">
-            </form>
+            
             </div>
                 <div class="b1">
                 <a href="{{ url_for('gallery') }}">
@@ -60,8 +53,10 @@
                     </a>
                 </div>
                 <div class="b2">
-                    <h5>About & Credits</h5>
-                    <p><small>Discover our data sources and acknowledgements</small></p>
+                    <a href="{{ url_for('about', page= 'contact') }}">
+                        <h5>Contact Us</h5>
+                        <p><small>We'd love to hear from you!</small></p>
+                    </a>
                 </div>
     </div>
     </main>
@@ -69,9 +64,13 @@
     {% endblock %}
 
     <footer>
-        <span>
+        <span style= "position: relative;
+            bottom: 6px;">
             <a href="{{ url_for('about', page= 'privacy') }}">Privacy Policy</a> | <a href="{{ url_for('about', page= 'credits') }}">Credits & Acknowledgements</a> | <a href="{{ url_for('about', page= 'disclaimer') }}">Disclaimer</a>
         </span>
+
+        <hr>
+        <p><center style="padding: 30px;"> &copy; 2026 Astronomy Beyond Imagination </center></p>
     </footer>
 </body>
 
