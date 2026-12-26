@@ -1053,3 +1053,23 @@ a.cat {
         font-size: 1.6rem;
     }
 }
+
+.login a{
+    color: white;
+    text-decoration: solid;
+}
+
+.error{
+    color: red;
+    text-align: center;
+    font-weight: 900;
+}
+
+.error a{
+    border: 1px solid black;
+    text-decoration: solid;
+    color: white;
+    background-color: #22737a;
+    padding: 1em;
+    border-radius: 11px;
+}

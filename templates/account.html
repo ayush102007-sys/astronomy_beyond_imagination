@@ -23,6 +23,11 @@
         <div>
             <input type="submit" value="Create ->" class= "create">
         </div>
+        <div class="login">
+            <a href="{{ url_for('login') }}">
+                <p>Already a AstroMember? </p>
+            </a>
+        </div>
     </form>
     {% elif page == "success" %}
         <div class="success">
@@ -33,8 +38,30 @@
             </p>
             <a href="/">Back to Home</a>
         </div>
+
     {% elif page == "member" %}
-        <p>You are already a member</p>
+        <div class="account-intro">
+            <p class="account-eyebrow">YOUR COSMIC JOURNEY STARTS HERE</p>
+            <h1>Login As AstroMember</h1>
+            <p><span style="font-weight: bold;">"A history of receding horizons."</span>- Edwin Hubble</p>
+        </div>
+
+        <form action="/login" method="post">
+        <div class="db">
+            <label for="username">AstroID</label>
+            <input type="text" class="db_input" name="astro_id" id="astro_id" placeholder= "ASTRO_XX" required>
+        </div>
+        <div>
+            <input type="submit" value="Login >" class= "create">
+        </div>
+    
+    {% elif page == "error" %}
+    <div class="error">
+        <p>Login Failed</p>
+        <p style="margin: 2em;">The AstroID you entered could not be found. Please check it and try again.</p>
+
+        <a href="/login">Login Page</a>
+    </div>
     {% endif %}
 </main>
 

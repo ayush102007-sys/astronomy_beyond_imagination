@@ -1,6 +1,7 @@
 from pymongo import MongoClient
 import os, random
 from dotenv import load_dotenv
+from resend_api import send_welcome_email
 
 load_dotenv()
 mongo_uri = os.getenv("MONGODB_URI")
@@ -13,7 +14,7 @@ db = client["astro_db"]
 collection = db["astro_users"]
 
 def sign_up(name, email):
-    user_id = f"ASTRO_{random.randint(1,100)}"
+    user_id = f"ASTRO_{random.randint(10,99)}"
     
     if collection.find_one({"email": email}):
         print("Already a member")
@@ -25,6 +26,15 @@ def sign_up(name, email):
             "email": email
         }
         collection.insert_one(user)
+        
+        try:
+            send_welcome_email(name, email, user_id)
+        except Exception as e:
+            print("Email sending failed:", e)
+        
+def log_in(astro_id):
+    if collection.find_one({"_id": astro_id}):
+        return True
     
 if __name__ == "__main__":
     try: 

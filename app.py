@@ -1,9 +1,9 @@
-from flask import Flask, abort, render_template, request, session, jsonify
+from flask import Flask, abort, render_template, request, session, jsonify, redirect, url_for
 from API import solar_api as solar , events_api as event_api , images_api as img, object_api as objects, wiki 
 from objects_list import create_list
 import os
 from dotenv import load_dotenv
-from database import sign_up
+from database import sign_up, log_in
 
 load_dotenv()
 
@@ -112,3 +112,16 @@ def account():
    
     return render_template("account.html", page=page)
         
+@app.route("/login", methods= ["GET", "POST"])
+def login():
+    page = "member"
+    if request.method == "POST":
+        astro_id = request.form.get("astro_id")
+        member = log_in(astro_id)
+        if member:
+            return redirect(url_for('home'))
+        else:
+            page = "error"
+            return render_template("account.html", page=page)
+    
+    return render_template("account.html", page=page)
