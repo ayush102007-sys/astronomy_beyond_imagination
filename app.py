@@ -100,7 +100,7 @@ def about():
     return render_template("page.html", page=page)
 
 @app.route("/account", methods= ["GET","POST"])
-def account(page):
+def account():
     page = "main"
     if request.method == "POST":
         username = request.form.get("username")
