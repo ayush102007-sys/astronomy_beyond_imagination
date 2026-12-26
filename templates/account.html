@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account{% endblock  %}
+
+{% block content %}
+
+<main class="account">
+    {% if page == "main" %}
+    <div class="account-intro">
+        <p class="account-eyebrow">YOUR COSMIC JOURNEY STARTS HERE</p>
+        <h1>Join our community</h1>
+        <p>Create your profile and stay connected with the wonders of the universe.</p>
+    </div>
+    <form action="/account" method="post">
+        <div class="db">
+            <label for="username">Username</label>
+            <input type="text" class="db_input" name="username" id="username" required>
+        </div>
+        <div class="db"> 
+            <label for="email">Email</label>
+            <input type="email" class="db_input" name="email" id="email" required>
+        </div>
+        <div>
+            <input type="submit" value="Create ->" class= "create">
+        </div>
+    </form>
+    {% elif page == "success" %}
+        <div class="success">
+            <p class="account-eyebrow">WELCOME ABOARD</p>
+            <h1>You're part of the community</h1>
+            <p style= "margin: 1em;">
+                You Have Successfully Joined Our Community!
+            </p>
+            <a href="/">Back to Home</a>
+        </div>
+    {% elif page == "member" %}
+        <p>You are already a member</p>
+    {% endif %}
+</main>
+
+
+{% endblock %}

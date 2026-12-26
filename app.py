@@ -3,6 +3,7 @@ from API import solar_api as solar , events_api as event_api , images_api as img
 from objects_list import create_list
 import os
 from dotenv import load_dotenv
+from database import sign_up
 
 load_dotenv()
 
@@ -98,4 +99,16 @@ def about():
     
     return render_template("page.html", page=page)
 
-    
+@app.route("/account", methods= ["GET","POST"])
+def account(page):
+    page = "main"
+    if request.method == "POST":
+        username = request.form.get("username")
+        email = request.form.get("email")
+        sign_up(username, email)
+        page = "success"
+
+        return render_template("account.html", page= page)
+   
+    return render_template("account.html", page=page)
+        

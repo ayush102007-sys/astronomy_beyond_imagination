@@ -113,6 +113,7 @@ def object_api(obj, include_category=False):
 
 def events_api():
     url = "https://spacecatalog.org/api/v1/events"
+    events_lst = []
 
     try:
         params = {
@@ -123,7 +124,6 @@ def events_api():
         data = response.json()
         
         event_list = data['events']
-        events_lst = []
         for event in event_list:
             time_utc = datetime.fromisoformat(
                 event["time"].replace("Z", "+00:00")
@@ -140,6 +140,7 @@ def events_api():
     
     except requests.exceptions.RequestException as error:
         print("API request failed:", error)
+        raise
 
     return events_lst
 
