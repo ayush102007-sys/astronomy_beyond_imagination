@@ -107,6 +107,7 @@ def account():
         email = request.form.get("email")
         sign_up(username, email)
         page = "success"
+        session['profile'] = username
 
         return render_template("account.html", page= page)
    
@@ -119,9 +120,18 @@ def login():
         astro_id = request.form.get("astro_id")
         member = log_in(astro_id)
         if member:
+            session['astro_id'] = astro_id
             return redirect(url_for('home'))
         else:
             page = "error"
             return render_template("account.html", page=page)
     
     return render_template("account.html", page=page)
+
+@app.route("/profile", methods= ["GET","POST"])
+def profile():
+    return render_template(
+        "profile.html",
+        username=session.get("profile"),
+        astro_id=session.get("astro_id"),
+    )

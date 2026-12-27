@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<main class="profile-page">
+    <section class="profile-card" aria-labelledby="profile-title">
+        <p class="profile-eyebrow">YOUR COSMIC JOURNEY</p>
+        <h1 id="profile-title">My Profile</h1>
+        <p class="profile-description">
+            Your place in the Astronomy Beyond Imagination community. Explore the universe
+            and keep discovering something new.
+        </p>
+
+        {% if username or astro_id %}
+        <div class="profile-details">
+            <h2>Profile details</h2>
+            {% if username %}
+            <p><strong>Username</strong><span>{{ username }}</span></p>
+            {% endif %}
+            {% if astro_id %}
+            <p><strong>AstroID</strong><span>{{ astro_id }}</span></p>
+            {% endif %}
+        </div>
+        <p class="profile-note">Thanks for being part of our astronomy community.</p>
+        {% else %}
+        <p class="profile-note">
+            Create an account or log in to see your profile details here.
+        </p>
+        <div class="profile-actions">
+            <a href="{{ url_for('account') }}">Create an account</a>
+            <a href="{{ url_for('login') }}">Log in</a>
+        </div>
+        {% endif %}
+
+        <a class="profile-home-link" href="{{ url_for('home') }}">Return to home</a>
+    </section>
+</main>
+{% endblock %}

@@ -1073,3 +1073,103 @@ a.cat {
     padding: 1em;
     border-radius: 11px;
 }
+
+.profile-page {
+    min-height: 60vh;
+    padding: 32px 16px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+    border: 1px solid #405277;
+    border-radius: 12px;
+    background-color: #111b33;
+    font-family: Arial, sans-serif;
+}
+
+.profile-eyebrow {
+    margin-bottom: 8px;
+    color: #b9d8ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.profile-card h1 {
+    margin-bottom: 12px;
+    font-family: "Orbitron", sans-serif;
+}
+
+.profile-description,
+.profile-note {
+    color: #dce6ff;
+    line-height: 1.6;
+}
+
+.profile-details {
+    margin: 24px 0;
+    padding: 18px;
+    border: 1px solid #405277;
+    border-radius: 8px;
+    background-color: #080d1b;
+}
+
+.profile-details h2 {
+    margin-bottom: 12px;
+    color: #a9c8ff;
+    font-size: 1.1rem;
+}
+
+.profile-details p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.profile-details strong {
+    min-width: 100px;
+    color: #d2dafa;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.profile-actions a,
+.profile-home-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 14px;
+    border: 1px solid #8edbff;
+    border-radius: 5px;
+    background-color: #334db3;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.profile-actions a {
+    margin-top: 0;
+}
+
+.profile-actions a:hover,
+.profile-home-link:hover {
+    background-color: #405fcf;
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        padding: 24px 18px;
+    }
+}
