@@ -34,7 +34,9 @@ def sign_up(name, email):
         
 def log_in(astro_id):
     if collection.find_one({"_id": astro_id}):
-        return True
+        astro_user = collection.find_one({"_id": astro_id})
+        if astro_user:
+            return astro_user.get('name')
     
 if __name__ == "__main__":
     try: 

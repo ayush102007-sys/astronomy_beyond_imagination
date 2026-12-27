@@ -107,7 +107,6 @@ def account():
         email = request.form.get("email")
         sign_up(username, email)
         page = "success"
-        session['profile'] = username
 
         return render_template("account.html", page= page)
    
@@ -121,6 +120,7 @@ def login():
         member = log_in(astro_id)
         if member:
             session['astro_id'] = astro_id
+            session['profile'] = member
             return redirect(url_for('home'))
         else:
             page = "error"
@@ -132,6 +132,11 @@ def login():
 def profile():
     return render_template(
         "profile.html",
-        username=session.get("profile"),
+        member=session.get("profile"),
         astro_id=session.get("astro_id"),
     )
+    
+@app.route("/log_out")
+def log_out():
+    [session.pop(key, None) for key in ['profile', 'astro_id']]
+    return redirect(url_for('profile'))

@@ -12,15 +12,13 @@
             and keep discovering something new.
         </p>
 
-        {% if username or astro_id %}
+        {% if astro_id and member %}
         <div class="profile-details">
             <h2>Profile details</h2>
-            {% if username %}
-            <p><strong>Username</strong><span>{{ username }}</span></p>
-            {% endif %}
-            {% if astro_id %}
+            <p><strong>Username</strong><span>{{ member }}</span></p>
             <p><strong>AstroID</strong><span>{{ astro_id }}</span></p>
-            {% endif %}
+
+            <a class="profile-home-link" href="{{ url_for('log_out') }}">Log Out</a>
         </div>
         <p class="profile-note">Thanks for being part of our astronomy community.</p>
         {% else %}
