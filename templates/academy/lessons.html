@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Astronomy Courses and Lessons{% endblock %}
+
+{% block content %}
+<main>
+    <div class="lessons">
+    <section aria-labelledby="lessons-title">
+        <p>Astronomy Academy</p>
+        <h1 id="lessons-title">Courses and Lessons</h1>
+        <p>
+            Explore 12 courses across three learning levels. Each course
+            contains three lessons, giving you 36 lessons to work through
+            at your own pace.
+        </p>
+        <p>
+            Start with the beginner level if you are new to astronomy, then
+            continue to intermediate and advanced topics as your knowledge grows.
+        </p>
+
+        <h3>Explore Beginner Courses</h3>
+        <p>No. of courses available {{ lesson }}</p>
+    </section>
+    </div>
+
+    <a href="{{ url_for('learning') }}">Back to Learning Paths</a>
+</main>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Astronomy Learning Paths{% endblock %}
+
+{% block content %}
+<main class="learning-page">
+    <header class="learning-intro">
+        <p class="learning-eyebrow">ASTRONOMY ACADEMY</p>
+        <h1>Choose Your Learning Path</h1>
+        <p>
+            Explore astronomy at your own level. Start with the fundamentals or
+            continue into the deeper science of the universe.
+        </p>
+    </header>
+
+    <section class="learning-paths" aria-label="Astronomy learning paths">
+        <article class="learning-path-card">
+            <p class="learning-level">LEVEL 1</p>
+            <h2>Beginner Astronomy</h2>
+            <p class="learning-summary">
+                Get to know the night sky, the Solar System, and the objects
+                beyond it. No previous astronomy experience is needed.
+            </p>
+            <h3>What you'll explore</h3>
+            <ul>
+                <li>Finding your way around the night sky</li>
+                <li>The Moon, planets, and constellations</li>
+                <li>Stars, nebulae, and galaxies</li>
+                <li>Getting started with stargazing</li>
+            </ul>
+            <p class="learning-prerequisite"><strong>Recommended for:</strong> New learners</p>
+
+            <div class="learn2">
+                <a href="{{ url_for('course') }}">Start Here</a>
+            </div>
+        </article>
+
+        <article class="learning-path-card">
+            <p class="learning-level">LEVEL 2</p>
+            <h2>Intermediate Astronomy</h2>
+            <p class="learning-summary">
+                Build on the basics and learn how celestial objects move,
+                change, and interact across the universe.
+            </p>
+            <h3>What you'll explore</h3>
+            <ul>
+                <li>Orbits, gravity, and planetary systems</li>
+                <li>How stars form, evolve, and end</li>
+                <li>Galaxies and the structure of the universe</li>
+                <li>Telescopes and observing methods</li>
+            </ul>
+            <p class="learning-prerequisite"><strong>Recommended for:</strong> Learners familiar with astronomy basics</p>
+
+            <div class="learn2">
+                <a href="{{ url_for('course') }}">Start Here</a>
+            </div>
+        </article>
+
+        <article class="learning-path-card">
+            <p class="learning-level">LEVEL 3</p>
+            <h2>Advanced Astronomy</h2>
+            <p class="learning-summary">
+                Explore the ideas and observations behind modern astronomy
+                and our current understanding of the cosmos.
+            </p>
+            <h3>What you'll explore</h3>
+            <ul>
+                <li>Light, spectra, and exoplanet detection</li>
+                <li>Black holes, neutron stars, and relativity</li>
+                <li>Cosmic expansion and the early universe</li>
+                <li>How astronomers interpret observations</li>
+            </ul>
+            <p class="learning-prerequisite"><strong>Recommended for:</strong> Learners with intermediate knowledge</p>
+
+            <div class="learn2">
+                <a href="{{ url_for('course') }}">Start Here</a>
+            </div>
+        </article>
+    </section>
+
+    <p class="learning-note">
+        New to astronomy? Start with Beginner Astronomy and work your way up.
+    </p>
+    <a style="text-decoration: solid;" class="learning-back-link" href="{{ url_for('academy') }}">Back to Academy</a>
+</main>
+{% endblock %}

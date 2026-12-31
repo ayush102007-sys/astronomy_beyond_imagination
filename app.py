@@ -3,7 +3,7 @@ from API import solar_api as solar , events_api as event_api , images_api as img
 from objects_list import create_list
 import os
 from dotenv import load_dotenv
-from database import sign_up, log_in
+from database import sign_up, log_in, lesson
 
 load_dotenv()
 
@@ -115,12 +115,14 @@ def account():
 @app.route("/login", methods= ["GET", "POST"])
 def login():
     page = "member"
+    session['logged_in'] = False
     if request.method == "POST":
         astro_id = request.form.get("astro_id")
         member = log_in(astro_id)
         if member:
             session['astro_id'] = astro_id
             session['profile'] = member
+            session['logged_in'] = True
             return redirect(url_for('home'))
         else:
             page = "error"
@@ -138,5 +140,24 @@ def profile():
     
 @app.route("/log_out")
 def log_out():
+    session['logged_in'] = False
     [session.pop(key, None) for key in ['profile', 'astro_id']]
     return redirect(url_for('profile'))
+
+@app.route("/academy")
+def academy():
+    if session.get('logged_in'):
+        page = "home"
+    else:
+        page = "no-profile"
+
+    return render_template("/academy/index.html", page=page)
+    
+@app.route("/learning", methods=["GET","POST"])
+def learning():
+    return render_template("/academy/learning.html")
+
+@app.route("/course")
+def course():
+    course_lesson = lesson()
+    return render_template("/academy/lessons.html", lesson = course_lesson)

@@ -12,6 +12,7 @@ client = MongoClient(mongo_uri)
     
 db = client["astro_db"]
 collection = db["astro_users"]
+coll_1 = db["courses"]
 
 def sign_up(name, email):
     user_id = f"ASTRO_{random.randint(10,99)}"
@@ -37,6 +38,10 @@ def log_in(astro_id):
         astro_user = collection.find_one({"_id": astro_id})
         if astro_user:
             return astro_user.get('name')
+    
+def lesson():
+    course = coll_1.find_one()
+    return len(course)
     
 if __name__ == "__main__":
     try: 

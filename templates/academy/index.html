@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Astronomy Academy{% endblock  %}
+
+{% block content %}
+<main>
+
+    <div class="academy">
+        {% if page == "home" %}
+            <h2>Welcome to Astronomy Academy</h2>
+            <p>Explore the wonders of the universe through astronomy courses and hands-on learning.</p>
+
+            <div class="learn">
+                <a href="{{ url_for('learning') }}">Start Learning</a>
+            </div>
+        {% elif page == "no-profile" %}
+            <h2>Astronomy Academy</h2>
+            <p>Begin your journey to explore the stars, planets, and mysteries of the cosmos.
+            </p>
+
+            <div class="learn">
+                <a href="{{ url_for('account') }}">Create Profile</a>
+            </div>
+        {% endif %}
+    </div>
+    
+</main>
+
+{% endblock %}
